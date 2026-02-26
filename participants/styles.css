@@ -1,0 +1,221 @@
+/* AI Chat Share Style - Gemini/GPT 对话分享效果 */
+:root {
+  --bg-page: #f2f5f9;
+  --card-bg: #ffffff;
+  --card-radius: 16px;
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --text-primary: #1a1a1a;
+  --text-secondary: #4a5568;
+  --text-meta: #8b95a5;
+  --border-quote: #d0d5dd;
+  --user-bubble: #f0f2f5;
+  --tab-inactive: #e8ecf0;
+  --tab-active: #1a73e8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg-page);
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+/* 顶部导航 */
+.nav-wrap {
+  max-width: 960px;
+  margin: 0 auto 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tabs a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  background: var(--tab-inactive);
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tabs a:hover {
+  background: #dce1e8;
+  color: var(--text-primary);
+}
+
+.tabs a.active {
+  background: var(--tab-active);
+  color: white;
+}
+
+/* 主内容卡片 - AI 回复气泡样式 */
+.markdown-card {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 2.5rem;
+}
+
+/* 标题区 */
+.markdown-card h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+  line-height: 1.4;
+}
+
+.markdown-card .meta {
+  font-size: 0.875rem;
+  color: var(--text-meta);
+  margin-bottom: 1.5rem;
+}
+
+/* 用户提问气泡 */
+.user-query {
+  background: var(--user-bubble);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0 1.5rem 0;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  max-width: 85%;
+  margin-left: auto;
+}
+
+/* Markdown 风格内容 */
+.markdown-card h2 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 1.5rem 0 0.75rem 0;
+}
+
+.markdown-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 1.25rem 0 0.5rem 0;
+}
+
+.markdown-card p {
+  margin: 0.5rem 0;
+  color: var(--text-secondary);
+}
+
+/* 引用块 / 结构化内容 - 左侧竖线 */
+.markdown-card blockquote,
+.markdown-card .content-block,
+.markdown-card .scene {
+  border-left: 4px solid var(--border-quote);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.markdown-card blockquote p {
+  margin: 0.25rem 0;
+}
+
+/* 列表 */
+.markdown-card ul, .markdown-card ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.markdown-card li {
+  margin: 0.35rem 0;
+}
+
+/* 场景/对话块 */
+.scene-block {
+  border-left: 4px solid var(--border-quote);
+  padding-left: 1rem;
+  margin: 1.25rem 0;
+}
+
+.scene-block .stage-direction {
+  font-size: 0.9rem;
+  color: var(--text-meta);
+  font-style: italic;
+  margin: 0.5rem 0;
+}
+
+.scene-block .dialogue {
+  margin: 0.4rem 0;
+}
+
+.scene-block .character {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.scene-block .inner-voice {
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* 表格 */
+.markdown-card table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+
+.markdown-card th, .markdown-card td {
+  border: 1px solid var(--border-quote);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+
+.markdown-card th {
+  background: #f8f9fb;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.markdown-card td {
+  color: var(--text-secondary);
+}
+
+/* 分隔线 */
+.markdown-card hr {
+  border: none;
+  border-top: 1px solid var(--border-quote);
+  margin: 2rem 0;
+}
+
+/* 来源材料区 */
+.source-material {
+  background: #f8f9fb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+.source-material h2 { margin-top: 0; }
+.source-material h3 { margin-top: 1rem; }
+
+/* 占位内容 */
+.placeholder {
+  color: var(--text-meta);
+  text-align: center;
+  padding: 3rem 2rem;
+}
